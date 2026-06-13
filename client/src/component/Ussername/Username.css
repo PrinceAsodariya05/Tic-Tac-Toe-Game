@@ -1,18 +1,15 @@
-.Move{
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
+.Move {
+  width: 400px;
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 20px;
 }
+
 .left,
-.right{
-    
-    height: 20px;
-    width: 90px;
-    background-color: aqua;
-    padding: 10px;
-    justify-content: space-between;
-    border-top-right-radius: 50%;
-    border-bottom-left-radius: 50%;
-    /* border-top-left-radius: 20%;
-     border-bottom-right-radius: 20%; */
+.right {
+  padding: 12px 18px;
+  background: #06b6d4;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
 }

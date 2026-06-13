@@ -1,16 +1,28 @@
 .square {
-    height: 100px;
-    width: 100px;
-    background-color: darkslategray;
-    border: 2px solid black;
-    border-radius: 8px;
-    cursor: pointer;
-    transition: 0.2s;
+  width: 100px;
+  height: 100px;
+
+  background: #334155;
+
+  border-radius: 12px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 50px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: all .2s ease;
 }
 
 .square:hover {
-    transform: scale(1.05);
+  background: #475569;
+  transform: translateY(-3px);
 }
-.not_allowed{
-    cursor: not-allowed;
+
+.square:active {
+  transform: scale(.95);
 }

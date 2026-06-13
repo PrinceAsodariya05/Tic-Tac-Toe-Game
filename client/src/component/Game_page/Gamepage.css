@@ -1,25 +1,78 @@
+body {
+  background: linear-gradient(
+    135deg,
+    #0f172a,
+    #1e293b
+  );
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
 .main_div {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 30px;
-    margin-top: 40px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.game-card {
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 20px;
+  box-shadow: 0 0 30px rgba(0,0,0,.4);
 }
 
 .heading {
-    border: 2px solid black;
-    border-radius: 10px;
-    background-color: darkslategray;
-    padding: 5px 25px;
+  text-align: center;
+  margin-bottom: 20px;
 }
 
 .heading h1 {
-    margin: 0;
-    color: white;
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+.game-header {
+  width: 330px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.status {
+  font-weight: bold;
+  font-size: 18px;
+}
+
+.restart-btn {
+  border: none;
+  padding: 10px 16px;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #22c55e;
+  color: white;
+  font-weight: bold;
+}
+
+.restart-btn:hover {
+  transform: scale(1.05);
+}
+
+.result-banner {
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 12px;
+  border-radius: 10px;
+  background: #f59e0b;
+  color: black;
+  font-weight: bold;
 }
 
 .board {
-    display: grid;
-    grid-template-columns: repeat(3, 100px);
-    gap: 8px;
+  display: grid;
+  grid-template-columns: repeat(3, 100px);
+  gap: 10px;
 }

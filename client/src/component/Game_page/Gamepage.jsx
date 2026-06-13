@@ -1,71 +1,97 @@
-import React from 'react'
-import './Gamepage.css'
-import Square from '../square/Square'
-import Username from '../Ussername/Username'
-import { useState } from 'react'
-import { useEffect } from 'react'
+import React, { useState } from "react";
+import "./Gamepage.css";
+import Square from "../square/Square";
+import Username from "../Ussername/Username";
 
-const randerFrom = [
-  [0, 1, 2], [3, 4, 5], [6, 7, 8]
-]
+const WINNING_COMBINATIONS = [
+  [0, 1, 2],
+  [3, 4, 5],
+  [6, 7, 8],
+  [0, 3, 6],
+  [1, 4, 7],
+  [2, 5, 8],
+  [0, 4, 8],
+  [2, 4, 6],
+];
 
 const Gametpage = () => {
+  const [board, setBoard] = useState(Array(9).fill(null));
+  const [currentPlayer, setCurrentPlayer] = useState("O");
 
-  const [gameState, setGameState] = useState(randerFrom);
-  const [currentplayer, setCurrentplayer] = useState('circle')
-  const [finish, setFinish] = useState(false)
+  const getWinner = () => {
+    for (let combo of WINNING_COMBINATIONS) {
+      const [a, b, c] = combo;
 
-
-  const winner = () => {
-    for (let raw = 0; raw < gameState.length; raw++) {
-      if (gameState[raw][0] && gameState[raw][0] === gameState[raw][1] && gameState[raw][0] === gameState[raw][2]) {
-        return gameState[raw][0]
+      if (
+        board[a] &&
+        board[a] === board[b] &&
+        board[a] === board[c]
+      ) {
+        return board[a];
       }
     }
+    return null;
+  };
 
-    for (let col = 0; col < gameState.length; col++) {
-      if (gameState[0][col] && gameState[0][col] === gameState[1][col] && gameState[0][col] === gameState[2][col]) {
-        return gameState[0][col]
-      }
-    }
-  }
+  const winner = getWinner();
+  const draw = !winner && board.every((cell) => cell !== null);
 
-
-  useEffect(() => {
-    const win = winner();
-    if (win === 'circle' || win === 'cross') {
-      setfinish(winner)
-    }
-  }, [gameState]);
-
+  const restartGame = () => {
+    setBoard(Array(9).fill(null));
+    setCurrentPlayer("O");
+  };
 
   return (
-    <div className='main_div'>
-      <div>
-        <Username />
-      </div>
-      <div className='heading'>
-        <h1 >TICK TAC TOE</h1>
-      </div>
-      <div className='board'>
-        {
-          gameState.map((arr, rIndex) =>
-            arr.map((e, cIndex) => {
-              return <Square
-                finish={finish}
-                setFinish={setFinish}
-                setGameState={setGameState}
-                currentplayer={currentplayer}
-                setCurrentplayer={setCurrentplayer}
-                id={rIndex * 3 + cIndex}
-                key={e} />
-            })
-          )
-        };
-      </div>
+    <div className="main_div">
+      <Username />
 
+      <div className="game-card">
+        <div className="heading">
+          <h1>TIC TAC TOE</h1>
+        </div>
+
+        <div className="game-header">
+          <div className="status">
+            {winner
+              ? `🏆 ${winner} Wins`
+              : draw
+              ? "🤝 Draw"
+              : `Turn : ${currentPlayer}`}
+          </div>
+
+          <button
+            className="restart-btn"
+            onClick={restartGame}
+          >
+            ↻ Restart
+          </button>
+        </div>
+
+        {(winner || draw) && (
+          <div className="result-banner">
+            {winner
+              ? `${winner} WON THE GAME`
+              : "MATCH DRAW"}
+          </div>
+        )}
+
+        <div className="board">
+          {board.map((value, index) => (
+            <Square
+              key={index}
+              value={value}
+              index={index}
+              board={board}
+              setBoard={setBoard}
+              currentPlayer={currentPlayer}
+              setCurrentPlayer={setCurrentPlayer}
+              gameOver={winner || draw}
+            />
+          ))}
+        </div>
+      </div>
     </div>
-  )
-}
+  );
+};
 
-export default Gametpage
+export default Gametpage;
