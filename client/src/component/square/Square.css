@@ -11,3 +11,6 @@
 .square:hover {
     transform: scale(1.05);
 }
+.not_allowed{
+    cursor: not-allowed;
+}

@@ -48,18 +48,39 @@ const crossSvg = (
 const Square = (
     {
         setGameState,
-        id 
+        id,
+        currentplayer,
+        setCurrentplayer,
+        finish,
+        setFinish
     }
 ) => {
 
     const [icon,setIcon] =useState(null)
     const clickonsquare = ()=>{
+        if(finish){
+            return
+        }
         if(!icon){
+            if(currentplayer === 'circle'){
             setIcon(circleSvg)
+            }else{
+                setIcon(crossSvg)
+            }
+            let mycurrent = currentplayer
+            setCurrentplayer(currentplayer === 'circle'? 'crross' :'circle')
+            setGamestate=(previousState=>{
+                let newState =[...previousState]
+                const raw = math.floor(id/3)
+                const col =id%3
+                newState[raw][col]=mycurrent
+                return newState;
+            })
         }
     }
+
   return (
-    <div onclick={clickonsquare} className ='square'>{
+    <div onClick={clickonsquare} className ='square'>{
         icon
     }
         </div>
