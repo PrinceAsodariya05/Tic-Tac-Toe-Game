@@ -1,0 +1,13 @@
+.square {
+    height: 100px;
+    width: 100px;
+    background-color: darkslategray;
+    border: 2px solid black;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.square:hover {
+    transform: scale(1.05);
+}
